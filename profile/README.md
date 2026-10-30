@@ -15,7 +15,7 @@ prove itself:
   the basis of every modern Bible's chapter numbers.
 - **Verses** have two separate lineages. The Hebrew Bible was already
   subdivided by the **Masoretes** (from at least the 10th century CE)
-  using *sof passuq* marks — the ancestor of Old Testament verse divisions.
+  using *sof passuq* marks — the ancestor of the Tanakh's verse divisions.
   For the New Testament, Italian scholar **Santes Pagnino** made an early
   attempt (1528) that didn't catch on; the version that stuck came from
   French printer-scholar **Robert Estienne (Stephanus)**, who numbered the
@@ -115,7 +115,7 @@ Because everything keys off BCV, and because the underlying data and APIs
 are meant to be reused rather than locked into one app, a few things fall
 out almost for free:
 
-- A team with a New Testament and no Old Testament can **draft the rest of
+- A team with a New Testament and no Tanakh can **draft the rest of
   the Bible** from the Hebrew with make-tanakh, using its own NT as the
   model of how the language speaks.
 - A Bible **reading or listening app** for a language with little or no
