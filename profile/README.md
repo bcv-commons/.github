@@ -58,33 +58,56 @@ starting from scratch.
 
 ## What's in the library today
 
+There are two "head" repos. **make-tanakh** *makes* new Bible text, drafting
+directly from the Hebrew and Greek. **bibles** *gathers* the text and audio
+that already exist. Most of the other repos feed one of these two or build on
+them.
+
+### Drafting new translations: the make-tanakh family
+
 | Repo | What it is |
 |---|---|
-| **[bibles](https://github.com/bcv-commons/bibles)** | The discovery layer for Bible content (text today; audio, video, images over time), unifying what's published across several outside sources into one compact index — so a client doesn't have to reconcile each source itself. |
-| **[bcv-query](https://github.com/bcv-commons/bcv-query)** | Bible study search that understands the original languages: retrieval-augmented Q&A over translations and study resources, plus an original-language engine (interlinear, concordance, morphology, semantic search). Anchors everything on the Hebrew/Greek lexeme and Strong's numbers so the rest — glosses, alignments, senses — derives from that one granular original. |
-| **[lexeme-aligner](https://github.com/bcv-commons/lexeme-aligner)** | Word-level alignments between Bible translations and their Strong's-tagged Hebrew/Greek original, growing in language coverage over time. Published as open datasets on Hugging Face, derived from the same underlying alignment work. |
-| **[strongs](https://github.com/bcv-commons/strongs)** | Given a Hebrew/Greek Strong's number, the actual words each language uses for it — multilingual, provenance-marked (manual / transfer / lexicon / LLM). Full dataset on Hugging Face; this repo holds samples. |
-| **[interlinear](https://github.com/bcv-commons/interlinear)** | A web word-by-word Hebrew/Greek interlinear Bible reader with synced scrolling and tap-a-word gloss lookups — a web port of the [Global Bible Tools Study App](https://github.com/globalbibletools/study-app). |
-| **[audio-sync](https://github.com/bcv-commons/audio-sync)** | A batch alignment worker that produces word-level timing for Bible audio, fusing speech transcription with forced alignment to the reference text, publishing the result for other tools to use. |
-| **[bible-story-builder](https://github.com/bcv-commons/bible-story-builder)** | Curated Bible story templates — themed passage collections with images and per-language titles/descriptions, packaged for reading/listening apps. |
-| **[vocab](https://github.com/bcv-commons/vocab)** | A spaced-repetition trainer for Biblical Hebrew, Aramaic & Greek vocabulary — a web reimplementation of [ch-jensen/Vocab](https://github.com/ch-jensen/Vocab), backed by BHSA data. |
-| **[demo-client](https://github.com/bcv-commons/demo-client)** | A console app that reads bcv-query's live API schemas and lets you browse and try every endpoint directly — useful as a quick way to see what the services above can actually do. |
+| **[make-tanakh](https://github.com/bcv-commons/make-tanakh)** | The toolkit and template for drafting new Bible translations chapter by chapter, **directly from the Hebrew and Greek**, with the BSB (or MSB) as the only assisting translation and existing translations in the language as style models. An onboarding wizard, Claude Code skills, per-chapter checks, alignments back to the original and a website builder. Drafts are CC0. |
+| **[make-tanakh-work](https://github.com/larsgson/make-tanakh-work)** | A work copy of the template, where the real projects live: Danish, Bernese Swiss German, Jamaican Creole, Kuni and more. Data only: drafts, language stores, alignments, the website. Any team makes its own work copy the same way. |
+| **[make-tanakh-grammar](https://github.com/bcv-commons/make-tanakh-grammar)** | The lab: a rules engine that measures how Hebrew and Greek grammar is rendered in a target language, the language analysis published on Hugging Face, and the place where new tools start. It matters most for languages the model has barely heard. Start with [learning to speak](https://github.com/bcv-commons/make-tanakh-grammar/blob/main/docs/learning-to-speak.md). |
 
-*(A couple of `-bak` repos exist as historical/reference snapshots and aren't part of the active set above.)*
+### Existing Bibles, and what is built on them
+
+| Repo | What it is |
+|---|---|
+| **[bibles](https://github.com/bcv-commons/bibles)** | The authoritative catalog of Bible editions: which exist, where their text and audio are, how they relate, and one shared way to read them (tokenizer and fingerprints, in Python and JavaScript). Collects from PKF, helloAO, openbible, eBible, CrossWire, Door43 and the Digital Bible Platform, and coordinates the projects that build on the editions. |
+| **[demo-bibel-wiki](https://github.com/larsgson/demo-bibel-wiki)** | The app behind [demo.bibel.wiki](https://demo.bibel.wiki/): reading, listening and Bible stories for thousands of languages, built on bibles, bcv-query, lexeme-aligner, audio-sync and video-sync. |
+| **[audio-sync](https://github.com/bcv-commons/audio-sync)** | A batch worker that produces word-level timing for Bible and Open Bible Stories audio (Whisper transcription fused with MMS forced alignment), published to `cdn.bibel.wiki/align/`. |
+| **[video-sync](https://github.com/bcv-commons/video-sync)** | Timing for Open Bible Stories videos, for the languages where OBS exists only as video, published to `cdn.bibel.wiki/obs-video/`. |
+| **[lexeme-aligner](https://github.com/bcv-commons/lexeme-aligner)** | Word-level alignments between Bible translations and their Strong's-tagged Hebrew/Greek original, growing in language coverage over time, plus datasets mined from the same work (senses, stopwords, morphology). All open on Hugging Face; it can also align your own draft. |
+| **[bcv-query](https://github.com/bcv-commons/bcv-query)** | Bible study search that understands the original languages: retrieval-augmented Q&A over translations and study resources (bcv-RAG), and an original-language engine (shoresh: interlinear, concordance, morphology, Septuagint bridge, clause search). |
+| **[spine-releases](https://github.com/bcv-commons/spine-releases)** | bcv-query's original-language databases (SQLite, zstd), one immutable release per build with checksums, so other repos can pin the exact data they were built on. |
+
+### Also in the commons
+
+| Repo | What it is |
+|---|---|
+| **[strongs](https://github.com/bcv-commons/strongs)** | Given a Hebrew/Greek Strong's number, the words each language uses for it, provenance-marked. Full dataset on Hugging Face; this repo holds samples. |
+| **[interlinear](https://github.com/bcv-commons/interlinear)** | A word-by-word Hebrew/Greek interlinear reader with tap-a-word gloss lookups, a web port of the [Global Bible Tools Study App](https://github.com/globalbibletools/study-app). |
+| **[vocab](https://github.com/bcv-commons/vocab)** | A spaced-repetition trainer for Biblical Hebrew, Aramaic and Greek vocabulary, a web reimplementation of [ch-jensen/Vocab](https://github.com/ch-jensen/Vocab). |
+| **[demo-client](https://github.com/bcv-commons/demo-client)** | A console app that reads bcv-query's live API schemas and lets you try every endpoint. |
+| **[bible-story-builder](https://github.com/bcv-commons/bible-story-builder)** | Curated Bible story templates (OBS, John, TGS, DBS). The templates now live in demo-bibel-wiki. |
+| **[veritas-chat](https://github.com/bcv-commons/veritas-chat)** | An example chat app for people with hard questions about Christianity, built on the Gamaliel API. |
 
 ## The common thread
 
 Nearly every tool here does one of three things:
 
-1. **Anchors on the original languages** — Hebrew/Greek lexemes and Strong's
-   numbers as the stable key that ties together translations, glosses,
-   morphology, and alignments across languages (`bcv-query`, `strongs`,
-   `lexeme-aligner`, `interlinear`, `vocab`).
-2. **Indexes or aligns content by BCV** — so that a chapter/verse reference
-   is enough to locate the matching text, audio, or story passage across
-   any source (`bibles`, `audio-sync`, `bible-story-builder`).
-3. **Publishes what it produces** — as open datasets, open APIs, or open
-   source, so the next tool (yours, or ours) doesn't have to redo the work.
+1. **Anchors on the original languages**: Hebrew/Greek lexemes and Strong's
+   numbers as the stable key that ties together drafts, translations, glosses,
+   morphology and alignments across languages (`make-tanakh`, `bcv-query`,
+   `lexeme-aligner`, `strongs`, `interlinear`, `vocab`).
+2. **Indexes or aligns content by BCV**: so that a chapter/verse reference is
+   enough to locate the matching text, audio, video or story passage across
+   any source (`bibles`, `audio-sync`, `video-sync`).
+3. **Publishes what it produces**: as open datasets, open APIs, versioned
+   releases or open source, so the next tool (yours, or ours) doesn't have to
+   redo the work (`spine-releases`, the Hugging Face datasets, CC0 drafts).
 
 ## What's possible from here
 
@@ -92,8 +115,11 @@ Because everything keys off BCV, and because the underlying data and APIs
 are meant to be reused rather than locked into one app, a few things fall
 out almost for free:
 
+- A team with a New Testament and no Old Testament can **draft the rest of
+  the Bible** from the Hebrew with make-tanakh, using its own NT as the
+  model of how the language speaks.
 - A Bible **reading or listening app** for a language with little or no
-  existing tooling can pull audio, timing, interlinear glosses, and
+  existing tooling can pull text, audio, timing, interlinear glosses and
   cross-references from these services rather than building each from
   scratch.
 - A **translation-checking tool** can lean on `lexeme-aligner` and `strongs`
@@ -102,67 +128,44 @@ out almost for free:
 - A **study or Q&A assistant** (chat, voice, or MCP-based) can be built
   directly on `bcv-query`'s retrieval and original-language endpoints
   instead of standing up its own search stack.
-- New languages and translations **inherit the tooling automatically** —
+- New languages and translations **inherit the tooling automatically**:
   adding coverage is a data problem, not a rebuild-the-app problem, because
   every tool already scales along the same BCV axis.
 
-The four web apps below show what this looks like in practice — each one
-is a real, running starting point built on the repos above, not just a
-concept.
-
 ## Live starting points
 
-These are working web apps, each built on top of one or more repos in this
-commons — a good way to see what "possible" actually looks like before
-you decide what to build next.
+### 📖 Read, listen and explore: [demo.bibel.wiki](https://demo.bibel.wiki/)
 
-### 📖 Bible story navigation — [bibel.wiki](https://bibel.wiki/)
-
-A browsable, language- and region-aware way to navigate Bible stories and
-translations, built on **[bible-story-builder](https://github.com/bcv-commons/bible-story-builder)**'s
-curated story templates. Pick a language (autocomplete search across a
-very large set of options) and a region, and read or listen your way
-through story collections rather than a raw chapter list.
-Source: [larsgson/bibel-wiki](https://github.com/larsgson/bibel-wiki)
-
-### 🗣️ Language training — [duo.bibel.wiki](https://duo.bibel.wiki/)
-
-A Duolingo-style language-learning app that also builds on
-**[bible-story-builder](https://github.com/bcv-commons/bible-story-builder)** —
-same underlying story/audio data, aimed at a different job: pick a
-language you're learning and your mother-tongue language as reference,
-then read verses side-by-side with synchronized audio and work through
-exercises (listen & reveal, word ordering, fill-the-gap, sentence
-building).
-Source: [larsgson/duo-bibel-wiki](https://github.com/larsgson/duo-bibel-wiki)
-
-### 🔀 Combined app — [demo.bibel.wiki](https://demo.bibel.wiki/)
-
-An early merge of the two ideas above into one PWA: chapter-by-chapter
-scripture reading with audio and a Hebrew/Greek parallel view, *plus* the
-same story templates, *plus* search and Q&A on top — a preview of what
-navigation and training look like once they share one app instead of two.
+The main demo of the commons: a reader for every language with text from any
+source, audio with verse-synced highlighting, Bible stories with pictures,
+audio and video, a Hebrew/Greek parallel view with word alignment, regional
+landing pages, and search and Q&A on top. It reads bibles' catalogs and uses
+bcv-query, lexeme-aligner, audio-sync and video-sync. It is early days, and
+it will show more of the commons as the repos above mature.
 Source: [larsgson/demo-bibel-wiki](https://github.com/larsgson/demo-bibel-wiki)
 
-### 🔤 Original-language reading — [interlinear](https://github.com/bcv-commons/interlinear)
+### ✍️ Draft a new translation: [make-tanakh](https://github.com/bcv-commons/make-tanakh)
 
-The fourth starting point, and the odd one out in a good way: instead of
-building on `bible-story-builder`, it's a direct demo of
-**[bcv-query](https://github.com/bcv-commons/bcv-query)**'s original-language
-side — a word-by-word Hebrew/Greek interlinear reader with synced
-scrolling and tap-a-word gloss lookups. Worth a look if what you want to
-build leans toward study tools rather than story navigation or
-language-learning.
+Clone the template, run `python3 scripts/onboard.py`, and the wizard sets up a
+language project step by step. Two small demo projects (Danish and Jamaican
+Creole) show a project after some work.
 
-If you're exploring what to build next, start with
-[`demo-client`](https://github.com/bcv-commons/demo-client) to see the live
-APIs in action, look through the four apps above for a working example
-closest to what you have in mind, or pick a repo from the table above and
-read its own README — each one goes deeper into its specific piece.
+### Earlier apps
+
+[bibel.wiki](https://bibel.wiki/) (story navigation,
+[source](https://github.com/larsgson/bibel-wiki)) and
+[duo.bibel.wiki](https://duo.bibel.wiki/) (Duolingo-style language training,
+[source](https://github.com/larsgson/duo-bibel-wiki)) are still live; much of
+what they do now lives in demo.bibel.wiki.
+
+If you're exploring what to build next, start with demo.bibel.wiki to see
+the data in action, or with [`demo-client`](https://github.com/bcv-commons/demo-client)
+to try the APIs directly. Then pick a repo above and read its own README;
+each one goes deeper into its own piece.
 
 ## License / contributing
 
-Licenses vary by repo and by dataset (see each repo's own `LICENSE`) — several
-datasets are CC0 or CC-BY(-SA) and published openly on Hugging Face. Source
-in each repo is generally open; check the repo's own README for specifics
-before reusing.
+Licenses vary by repo and by dataset (see each repo's own `LICENSE`). Several
+datasets are CC0 or CC-BY(-SA) and published openly on Hugging Face, and
+make-tanakh's drafts are CC0. Source in each repo is generally open; check
+the repo's own README for specifics before reusing.
