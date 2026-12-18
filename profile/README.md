@@ -70,8 +70,8 @@ together. It has two sides. **bibles** knows the translations: which Bibles
 exist and where to get them. **geza** knows the original text they were all
 translated from, in Hebrew, Aramaic and Greek, word by word. **anaf** connects
 the two: for each verse, it links the words of a translation to the original
-words they render (a *word alignment*). **lashon** keeps what those links
-teach about how each language works.
+words they render (a *word alignment*). **lashon** learns from translated
+texts how each language works.
 
 Once every translation is linked to the same original words, work done once
 serves all of them. A study note (**gilyon**), an audio timing or a search
@@ -84,30 +84,36 @@ rows after them are an app and helpers that build on it.
 | Repo | What it is |
 |---|---|
 | **[bibles](https://github.com/bcv-commons/bibles)** | The catalog of Bible editions: which Bibles exist in which language, where their text and audio can be fetched, and under which licence. It compares editions by their actual text, so the same Bible from two sources is not listed twice. It also sets one shared way to read an edition and maps between verse numberings, so every project means the same word and the same verse. Sources: PKF, helloAO, openbible, eBible, CrossWire, Door43, the Digital Bible Society and the Digital Bible Platform. |
-| **[lashon](https://github.com/bcv-commons/lashon)** | *Tongue.* Learns how a language works from texts that exist in translation, and keeps the result as a **language kit**, one per language: how its words are built from parts, grammar rules, lists of its small grammatical words. Every item says how well it was tested and where it came from. Any text that exists in two languages can feed a kit, not only the Bible. New in December 2026 and still being set up. |
+| **[lashon](https://github.com/bcv-commons/lashon)** | *Tongue.* Learns how a little-known language works from a translated text. You give it a text in the language, it reads that beside the analysed Greek original, and it writes a report: which words mean what, how words are built, the order of the sentence, what agrees with what. No linguist has to prepare anything and no language model is asked. In development (December 2026): tried so far on Swahili, Ganda, Hindi and Arabic, where the results can be checked; a first little-known language is still to come. The aim is one reusable **language kit** per language. |
 | **[geza](https://github.com/bcv-commons/geza)** | *Trunk.* The Bible's original text (Hebrew, Aramaic and Greek), word by word, as open data: the parts of each word, its meaning in context, the clauses, who is speaking, and how the Hebrew and the Greek correspond. On top of the data run two services: **shoresh** (*root*), for looking up the original words behind any verse (interlinear, concordance, word study), and **alim** (*leaves*), search and Q&A over translations and study resources, which is not running publicly at the moment. Formerly bcv-query. |
 | **[anaf](https://github.com/bcv-commons/anaf)** | *Branch.* Word alignments: for each verse, which words of a translation render which Hebrew or Greek word. Made by software for 2,375 Bibles in 1,808 languages, and each link says how sure it is. From the links come further datasets, such as every way a language renders a given Hebrew or Greek word. All of it is open data on Hugging Face, and you can align a text of your own on your own machine. Formerly lexeme-aligner. |
-| **[gilyon](https://github.com/bcv-commons/gilyon)** | *Margin.* [Gilyon](https://gilyon.org) is an open format for notes on the Bible: study notes, translation notes, cross references, people and places. A note is attached to the Hebrew or Greek words it is about, not to one translation, so it is written once and can be shown in any Bible that has a word alignment. A working draft, with five collections of notes on the book of Joshua published so far. |
-| **[bibel-wiki](https://github.com/bcv-commons/bibel-wiki)** | The app behind [bibel.wiki](https://bibel.wiki/): read and listen to the Bible and to Bible stories in thousands of languages. It can show the Hebrew or Greek beside a translation with the matching words linked, and notes inside the text. Built on bibles, anaf, geza, Gilyon, audio-sync and video-sync. |
+| **[gilyon](https://github.com/bcv-commons/gilyon)** | *Margin.* [Gilyon](https://gilyon.org) is an open format for notes on the Bible. A note is attached to the Hebrew or Greek words it is about, not to one translation, so it is written once and can be shown in any Bible that has a word alignment. Study notes, commentaries, translation notes, cross references, people and places, and who is speaking to whom can already be read through it, much of it for the whole Bible. Most of these stay with their own publishers and are converted as they are read. The format is a working draft. |
+| **[bibel-wiki](https://github.com/bcv-commons/bibel-wiki)** | The app behind [bibel.wiki](https://bibel.wiki/): read and listen to the Bible and to Bible stories in thousands of languages. It can show the Hebrew or Greek beside a translation with the matching words linked, notes inside the text, and the meaning of the original word behind a word you tap. It also shows the Tanakh drafts, marked as drafts. Built on bibles, anaf, geza, Gilyon, audio-sync and video-sync. |
 | **[audio-sync](https://github.com/bcv-commons/audio-sync)** | A batch worker that produces word-level timing for Bible and Open Bible Stories audio (Whisper transcription fused with MMS forced alignment), published to `cdn.bibel.wiki/align/`. |
 | **[video-sync](https://github.com/bcv-commons/video-sync)** | Timing for Open Bible Stories videos, for the languages where OBS exists only as video, published to `cdn.bibel.wiki/obs-video/`. |
 | **[spine-releases](https://github.com/bcv-commons/spine-releases)** | geza's original-language databases (SQLite, zstd), one immutable release per build with checksums, so other repos can pin the exact data they were built on. |
 
 ### Drafting new translations: the make-tanakh family
 
-Many languages have a New Testament and no Old Testament (the Tanakh). This
+Many languages have a New Testament but no Tanakh (the Hebrew Bible). This
 family writes a first draft of the missing books, translated from the Hebrew
 with the help of a language model, for the language's own translators to
-review and correct. The team's existing translation is the model of how the
-language speaks. The drafts are free to use (CC0), and they are published as
-drafts, not as finished Bibles.
+review and correct. The existing translation is the model of how the language
+speaks.
+
+The drafts are free to use (CC0) and are published as drafts, not as finished
+Bibles: one repository per language at
+[global-tanakh](https://github.com/global-tanakh). You can read them on
+[bibel.wiki](https://bibel.wiki/), for example [Joshua 2 in West
+Palatine](https://bibel.wiki/pfl-x-tanakh/b/jos/2), and help correct them on
+[review.bibel.wiki](https://review.bibel.wiki/).
 
 | Repo | What it is |
 |---|---|
-| **[make-tanakh](https://github.com/bcv-commons/make-tanakh)** | The toolkit and template for drafting new Bible translations chapter by chapter, **directly from the Hebrew and Greek**, with the BSB (or MSB) as the only assisting translation and existing translations in the language as style models. An onboarding wizard, Claude Code skills, per-chapter checks, alignments back to the original and a website builder. Drafts are CC0. |
-| **[make-tanakh-work](https://github.com/larsgson/make-tanakh-work)** | A work copy of the template, where the real projects live: Danish, Bernese Swiss German, Jamaican Creole, Kuni and more. Data only: drafts, language stores, alignments, the website. Any team makes its own work copy the same way. |
-| **[make-tanakh-grammar](https://github.com/bcv-commons/make-tanakh-grammar)** | Drafts Tanakh chapters from the Hebrew in a translation team's own wording, for a language with a team translation to learn from (usually a New Testament): takes the language to "ready to draft", drafts any chapter, makes alternative drafts beside the main one, and packs them for reviewers. |
-| **[make-tanakh-review](https://github.com/bcv-commons/make-tanakh-review)** | Clause-by-clause editing of drafted chapters, for anybody: a save is a proposal, reviewers merge it into the working text, and the language team approves chapters. All text is CC0. Runs as a local test so far. |
+| **[make-tanakh](https://github.com/bcv-commons/make-tanakh)** | The toolkit for drafting a new Bible translation chapter by chapter, **directly from the Hebrew and Greek**. One English translation (the BSB or MSB) assists, and existing translations in the language are the model for style. A setup wizard, skills for Claude Code, checks on every chapter, links back to the original words, and tools to publish the drafts. Copy it to start a project of your own. |
+| **[make-tanakh-work](https://github.com/larsgson/make-tanakh-work)** | Our own copy of the toolkit, where the drafting is done. The whole Tanakh is drafted in Bern German, and in Danish together with the free Danish Bible it continues (Den Frie Bibel). For more than 60 other languages and dialects, from Jamaican Creole to Luguru, it drafts the Tanakh passages needed for two sets of Bible stories: the film *The Covenant* and Open Bible Stories. Finished drafts are published at [global-tanakh](https://github.com/global-tanakh), one repository per language. |
+| **[make-tanakh-grammar](https://github.com/bcv-commons/make-tanakh-grammar)** | Drafting for languages that language models do not know, such as Kuni and Zinza. It learns from the team's own translation (usually a New Testament) and drafts Tanakh chapters in the team's own wording, with alternative drafts beside the main one for the reviewers. |
+| **[make-tanakh-review](https://github.com/bcv-commons/make-tanakh-review)** | The editor behind [review.bibel.wiki](https://review.bibel.wiki/), where anybody can help correct the drafts. Each clause of the draft stands next to the Hebrew clause it translates. What you save is a proposal: reviewers merge it into the working text, and the language team approves each chapter. |
 
 ### Also in the commons
 
@@ -116,7 +122,7 @@ Bible songs, study tools and story collections.
 
 | Repo | What it is |
 |---|---|
-| **[studio-bibel-wiki](https://github.com/bcv-commons/studio-bibel-wiki)** | [studio.bibel.wiki](https://studio.bibel.wiki/): make songs from the Bible in your language. Pick a language, a Bible and a chapter, and the studio writes the lyrics (the Bible text itself, word for word) and style notes, ready to copy into the AI music service Suno. The finished songs are for [music.bibel.wiki](https://music.bibel.wiki/). |
+| **[studio-bibel-wiki](https://github.com/bcv-commons/studio-bibel-wiki)** | [studio.bibel.wiki](https://studio.bibel.wiki/): make songs from the Bible in your language. Pick a language, a Bible and a chapter, and the studio writes the lyrics (the Bible text itself, word for word) and style notes, ready to copy into the AI music service Suno. |
 | **[bible-song-builder](https://github.com/bcv-commons/bible-song-builder)** | The library behind the studio. Where the lines break, who sings them and the mood of each part are decided once, from the Hebrew and Greek. Through the word alignments the same decisions then fit any Bible in any language. |
 | **[strongs](https://github.com/bcv-commons/strongs)** | Given a Hebrew/Greek Strong's number, the words each language uses for it, provenance-marked. Full dataset on Hugging Face; this repo holds samples. |
 | **[interlinear](https://github.com/bcv-commons/interlinear)** | A word-by-word Hebrew/Greek interlinear reader with tap-a-word gloss lookups, a web port of the [Global Bible Tools Study App](https://github.com/globalbibletools/study-app). |
@@ -174,10 +180,10 @@ out almost for free:
 The main app of the commons: a reader for every language with text from any
 source, audio with verse-synced highlighting, Bible stories with pictures,
 audio and video, a Hebrew/Greek parallel view with word alignment, Gilyon
-notes inside the text, the Tanakh drafts, and regional landing pages. It
-reads bibles' catalogs and uses anaf, geza, Gilyon, audio-sync and
-video-sync. It is early days, and it
-will show more of the commons as the repos above mature.
+notes inside the text, word meanings, the Tanakh drafts, and regional landing
+pages. To see the notes, open a chapter, press the view button at the top
+right and choose **Study**. It is early days, and it will show more of the
+commons as the repos above mature.
 Source: [bcv-commons/bibel-wiki](https://github.com/bcv-commons/bibel-wiki)
 
 ### ✍️ Draft a new translation: [make-tanakh](https://github.com/bcv-commons/make-tanakh)
@@ -185,6 +191,11 @@ Source: [bcv-commons/bibel-wiki](https://github.com/bcv-commons/bibel-wiki)
 Clone the template, run `python3 scripts/onboard.py`, and the wizard sets up a
 language project step by step. Two small demo projects (Danish and Jamaican
 Creole) show a project after some work.
+
+### 🔍 Help correct a draft: [review.bibel.wiki](https://review.bibel.wiki/)
+
+Choose a language and a chapter, read the draft clause by clause beside the
+Hebrew, and sign in with GitHub to propose a better wording.
 
 ### Earlier apps
 
