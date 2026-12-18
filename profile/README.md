@@ -129,7 +129,6 @@ Bible songs, study tools and story collections.
 | **[vocab](https://github.com/bcv-commons/vocab)** | A spaced-repetition trainer for Biblical Hebrew, Aramaic and Greek vocabulary, a web reimplementation of [ch-jensen/Vocab](https://github.com/ch-jensen/Vocab). |
 | **[demo-client](https://github.com/bcv-commons/demo-client)** | A console app that reads geza's live API schemas and lets you try every endpoint. |
 | **[bible-story-builder](https://github.com/bcv-commons/bible-story-builder)** | Curated Bible story templates (OBS, John, TGS, DBS). The templates now live in bibel-wiki. |
-| **[veritas-chat](https://github.com/bcv-commons/veritas-chat)** | An example chat app for people with hard questions about Christianity, built on the Gamaliel API. |
 
 ## The common thread
 
